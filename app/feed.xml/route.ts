@@ -22,7 +22,6 @@ export async function GET() {
   return new Response(rss, {
     headers: {
       'Content-Type': 'application/rss+xml; charset=utf-8',
-      'Cache-Control': `public, max-age=${themeConfig.rss.cacheMaxAge}, s-maxage=${themeConfig.rss.cacheMaxAge}`,
     },
   });
 }

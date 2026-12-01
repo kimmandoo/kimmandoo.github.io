@@ -317,7 +317,6 @@ export const themeConfig = {
   rss: {
     enabled: true,      // Enable RSS feed at /feed.xml
     maxItems: 50,       // Maximum posts in feed (0 = all posts)
-    cacheMaxAge: 3600,  // Cache duration in seconds (3600 = 1 hour)
   },
 
   // ============================================================================

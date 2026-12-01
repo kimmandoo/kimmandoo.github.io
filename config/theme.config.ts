@@ -302,8 +302,6 @@ export const themeConfig = {
     enabled: true,
     // Maximum number of posts to include in feed (0 = all posts)
     maxItems: 50,
-    // Cache duration in seconds (default: 1 hour)
-    cacheMaxAge: 3600,
   },
 
   // Reading Progress Bar configuration

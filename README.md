@@ -292,7 +292,6 @@ Automatic RSS feed at `/feed.xml` - configure in `config/theme.config.ts`:
 rss: {
   enabled: true,
   maxItems: 50,
-  cacheMaxAge: 3600,
 }
 ```
 

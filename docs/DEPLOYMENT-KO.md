@@ -38,8 +38,7 @@ git push
 
 ### 3. 자동 배포!
 
-- GitHub에 푸시하면 Vercel이 **자동으로 감지**하고 배포합니다
-- 1-2분 후 블로그에 새 글이 나타납니다
+- `main`에 푸시하면 GitHub Actions의 **Deploy to GitHub Pages** 워크플로가 실행됩니다. `deploy` 단계가 완료되면 배포된 주소에서 새 글을 확인할 수 있습니다.
 
 ## 📝 마크다운 Front Matter 필드
 
@@ -81,9 +80,8 @@ blog/
 
 ## 🌐 커스텀 도메인 연결 (선택사항)
 
-1. Vercel 프로젝트 설정 → "Domains" 클릭
-2. 도메인 추가
-3. DNS 설정 안내에 따라 설정
+1. 저장소 **Settings → Pages → Custom domain**에 도메인을 입력합니다.
+2. [GitHub Pages 도메인 설정 안내](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)에 따라 DNS를 설정합니다.
 
 ## ❓ 문제 해결
 
@@ -91,6 +89,10 @@ blog/
 ```bash
 npm run build  # 로컬에서 빌드 테스트
 ```
+
+### 일반 접속에서만 예전 블로그가 보일 때
+- 예전 Chirpy 테마의 서비스 워커는 캐시된 HTML을 먼저 반환할 수 있습니다. `public/sw.js`는 브라우저가 기존 `/sw.js`의 업데이트를 확인할 때 등록을 해제하고, 해당 워커가 제어하던 홈 탭을 새로 엽니다. 신규 방문자에게는 워커를 등록하지 않습니다.
+- 오래 방문하지 않은 브라우저도 복구할 수 있도록 배포물에서 `/sw.js`를 삭제하지 마세요. 배포 후에도 문제가 계속되면 개발자 도구 **Application → Service Workers**에서 해당 사이트의 **Source**와 **Scope**를 확인하세요. 다른 프로젝트의 등록이나 도메인 전체 데이터를 지울 필요는 없습니다.
 
 ### 글이 안 보일 때
 - 파일이 `posts/` 폴더에 있는지 확인
@@ -100,7 +102,7 @@ npm run build  # 로컬에서 빌드 테스트
 ## 📚 더 알아보기
 
 - [전체 영문 가이드](./DEPLOYMENT.md)
-- [Vercel 문서](https://vercel.com/docs)
+- [GitHub Pages 문서](https://docs.github.com/en/pages)
 - [Next.js 문서](https://nextjs.org/docs)
 
 ---
