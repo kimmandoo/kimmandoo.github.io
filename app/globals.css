@@ -317,11 +317,17 @@ code, pre {
 }
 
 .post-graph {
+  --graph-ink: #256b68;
+  --graph-paper: color-mix(in srgb, var(--graph-ink) 4%, var(--background));
   margin-top: 20px;
-  padding: 12px 16px 16px;
+  padding: 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--background);
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--graph-paper), var(--background) 50%);
+}
+
+.dark .post-graph {
+  --graph-ink: #86cfc2;
 }
 
 .post-graph-heading {
@@ -331,8 +337,9 @@ code, pre {
 }
 
 .post-graph-heading h2 {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
 }
 
 .post-graph-expand {
@@ -341,8 +348,8 @@ code, pre {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 8px;
-  color: var(--muted);
+  border-radius: 50%;
+  color: var(--graph-ink);
   cursor: pointer;
 }
 
@@ -358,18 +365,49 @@ code, pre {
   line-height: 1.6;
 }
 
+.post-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-block: 12px 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.post-graph-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-graph-legend span::before {
+  content: '';
+  width: 14px;
+  height: 6px;
+  border-top: 1.5px solid var(--graph-ink);
+  border-radius: 50%;
+}
+
+.post-graph-legend span + span::before {
+  width: 10px;
+  height: 10px;
+  border: 1px dashed var(--muted);
+  background: var(--surface);
+}
+
 .post-graph-selection {
+  display: grid;
+  align-items: center;
   min-height: 44px;
-  margin-block: 8px;
+  margin-top: 4px;
   overflow-wrap: anywhere;
 }
 
 .post-graph-selection a {
-  display: block;
+  align-content: center;
   min-height: 44px;
   color: var(--foreground);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-weight: 550;
 }
 
 html:has(.post-graph-dialog[open]) {
@@ -380,17 +418,21 @@ html:has(.post-graph-dialog[open]) {
   display: block;
   width: 100%;
   max-height: 320px;
-  margin-block: 12px;
-  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--graph-paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--graph-ink) 16%, transparent) 0.8px, transparent 1px);
+  background-size: 12px 12px;
 }
 
 .post-graph-group circle {
-  fill: var(--surface);
-  transition: fill 150ms;
+  fill: color-mix(in srgb, var(--graph-ink) 6%, transparent);
+  stroke: color-mix(in srgb, var(--graph-ink) 30%, transparent);
+  stroke-dasharray: 2 3;
 }
 
 .post-graph-group line {
-  stroke: var(--border);
+  stroke: color-mix(in srgb, var(--graph-ink) 23%, transparent);
   stroke-width: 1;
 }
 
@@ -401,7 +443,8 @@ html:has(.post-graph-dialog[open]) {
 }
 
 .post-graph-group.is-active circle {
-  fill: var(--border);
+  fill: color-mix(in srgb, var(--graph-ink) 13%, transparent);
+  stroke: var(--graph-ink);
 }
 
 .post-graph-group.is-active line {
@@ -414,7 +457,7 @@ html:has(.post-graph-dialog[open]) {
 
 .post-graph-link {
   fill: none;
-  stroke: var(--foreground);
+  stroke: var(--graph-ink);
   stroke-width: 1.25;
   opacity: 0.7;
 }
@@ -428,24 +471,78 @@ html:has(.post-graph-dialog[open]) {
   fill: var(--background);
   stroke: var(--muted);
   stroke-width: 1.25;
-  transition: r 150ms;
+}
+
+.post-graph-halo {
+  fill: var(--graph-paper);
+  stroke: var(--graph-ink);
+  stroke-width: 1;
 }
 
 .post-graph-dot.is-linked {
-  fill: var(--foreground);
+  fill: var(--graph-ink);
   stroke: var(--background);
 }
 
-.post-graph-svg a.is-active .post-graph-dot {
-  fill: var(--foreground);
+.post-graph-svg a.is-active .post-graph-dot,
+.post-graph-svg a.is-selected .post-graph-dot {
+  fill: var(--graph-ink);
   stroke: var(--background);
   stroke-width: 1.5;
   r: 5.5px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .post-graph-group > circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: post-graph-bloom 750ms ease-out backwards;
+  }
+
+  .post-graph-group:nth-child(3n + 2) > circle { animation-delay: 120ms; }
+  .post-graph-group:nth-child(3n) > circle { animation-delay: 240ms; }
+
+  .post-graph-group.is-active line {
+    animation: post-graph-trace 480ms ease-out;
+  }
+
+  .post-graph-link.is-active {
+    stroke-dasharray: 5 3;
+    animation: post-graph-flow 800ms linear 2;
+  }
+
+  .post-graph-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: post-graph-bloom 420ms ease-out;
+  }
+
+  .post-graph-dot {
+    transition: r 180ms ease-out, fill 180ms;
+  }
+}
+
+@keyframes post-graph-bloom {
+  from { transform: scale(.65); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes post-graph-trace {
+  from { stroke-dasharray: 0 400; }
+  to { stroke-dasharray: 400 400; }
+}
+
+@keyframes post-graph-flow {
+  to { stroke-dashoffset: -16; }
+}
+
 .post-graph-selection-category {
+  display: inline-block;
   margin-right: 6px;
-  color: var(--foreground);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--graph-paper);
+  color: var(--graph-ink);
   font-weight: 600;
 }
 
