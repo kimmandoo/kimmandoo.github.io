@@ -233,7 +233,7 @@ export const themeConfig = {
     enabled: true,
     // Giscus configuration (GitHub Discussions-based comments)
     giscus: {
-      repo: 'kimmandoo/blog', // Format: 'username/repo'
+      repo: 'kimmandoo/kimmandoo.github.io', // Format: 'username/repo'
       repoId: 'R_kgDOQddTJQ',
       category: 'General',
       categoryId: 'DIC_kwDOQddTJc4CzEYe',
